@@ -667,7 +667,7 @@ jobs:
 
 > This placeholder ensures CI runs on every push from day one. Replace the `echo` lines with real test commands once the project has them.
 
-Create `.github/workflows/claude-docs-watch.yml` — runs every Monday at 09:00 UTC. Fetches the raw Claude Code changelog (`raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md`), SHA-256 hashes it, and compares that against `.claude/docs-baseline.hash`. If it has changed and no open `claude-docs-update` issue exists, it opens one automatically and publishes the new hash in the issue body. Copy this file from the template repo; no configuration needed.
+Create `.github/workflows/claude-docs-watch.yml` — runs every Monday at 09:15 UTC. Fetches the raw Claude Code changelog (`raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md`), SHA-256 hashes it, and compares that against `.claude/docs-baseline.hash`. If it has changed and no open `claude-docs-update` issue exists, it opens one automatically and publishes the new hash in the issue body. Copy this file from the template repo; no configuration needed.
 
 > Hash the **raw** changelog, not a docs-site page. Rendered HTML changes between requests, so hashing it reports a change every single run.
 
@@ -809,7 +809,7 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    - cron: '0 9 * * 1'
+    - cron: '15 9 * * 1'
 
 jobs:
   analyze:
