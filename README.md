@@ -79,7 +79,7 @@ your-project-name/
 ├── .vscode/
 │   ├── extensions.json        # Recommended VS Code extensions
 │   └── settings.json          # Shared editor settings
-├── _inbox/                    # Drop zone for unfiled material (gitignored except scaffolding)
+├── _inbox/                    # Input-only drop zone for unfiled material (gitignored except scaffolding)
 ├── _outbox/                   # Outbound drop zone for reusable snippets (tracked, harvested cross-project)
 ├── assets/
 │   └── screenshots/           # Images and binary files (via Git LFS)

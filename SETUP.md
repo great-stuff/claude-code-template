@@ -361,7 +361,7 @@ your-project-name/
 │   │   ├── harvest-flag.md        # Conversational flagging — bookmarks items for next /harvest audit
 │   │   ├── mental-models.md       # Calibration framework for collaboration
 │   │   ├── outbox-capture.md      # When to save snippets to _outbox/
-│   │   ├── session-start.md       # First-reply behavior (open tasks, branching prompt)
+│   │   ├── session-start.md       # First-reply behavior (open tasks, branching prompt), "what's open" check
 │   │   └── troubleshooting-verification.md # Verify entity identity before building analysis on it
 │   ├── template-baseline.md       # Fork-time snapshot and sync state — fork commit, last synced, inherited files
 │   ├── harvest-queue.md           # Transient harvest flag queue (gitignored)
@@ -389,7 +389,7 @@ your-project-name/
 ├── .vscode/
 │   ├── extensions.json            # Recommended VS Code extensions
 │   └── settings.json              # Shared editor settings
-├── _inbox/                        # Drop zone for unfiled material (notes, exports, screenshots)
+├── _inbox/                        # Input-only drop zone for unfiled material (notes, exports, screenshots)
 ├── _outbox/                       # Outbound drop zone for reusable snippets — future library harvester sweeps this
 ├── assets/
 │   └── screenshots/               # Images and binary files (via Git LFS)
