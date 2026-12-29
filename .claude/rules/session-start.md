@@ -26,6 +26,17 @@ If the hook does not include an open-tasks block, skip this step silently.
 
 Note: tasks and memory are different. `TASKS.md` is a backlog of work to do in this project; memory (`MEMORY.md`) captures how to collaborate with the user. Do not conflate them.
 
+## "What's open" status check
+
+When the user asks what's open, what remains, or whether it's safe to switch sessions or computers, answer in this order:
+
+1. **Branches and pull requests** – local and remote branches other than `main`, commits not yet merged, open PRs.
+2. **Uncommitted changes** – `git status` on the current branch.
+3. **Tasks** – open `- [ ]` items in `TASKS.md`, if the repo has one.
+
+Then say plainly whether it's safe to switch: on `main`, no other branches or PRs, clean working tree.
+Do not list `_inbox/` or other gitignored local input as open work.
+
 ## Template promotion prompt
 
 When a useful rule, workflow, or convention emerges during a session — something the user confirms they want to apply going forward — ask whether it should be promoted into the template itself (a file under `.claude/rules/`, `.claude/commands/`, `CLAUDE.md`, or similar) rather than only saved to per-project memory.
