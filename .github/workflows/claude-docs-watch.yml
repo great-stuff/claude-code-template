@@ -2,7 +2,7 @@ name: Watch Claude Code Docs
 
 on:
   schedule:
-    - cron: '0 9 * * 1'  # Every Monday 09:00 UTC
+    - cron: '15 9 * * 1'  # Every Monday 09:15 UTC
   workflow_dispatch:       # Allow manual trigger
 
 jobs:
