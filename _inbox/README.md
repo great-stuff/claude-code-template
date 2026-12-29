@@ -7,7 +7,7 @@ Drop zone for unfiled material: pasted notes, exported data, screenshots, meetin
 - **Input only.** The user drops material here for Claude to process. Claude does not write drafts or outputs here.
 - **Raw, not curated.** Don't tidy files here — process anything worth keeping into its permanent home in Git (`docs/`, `scripts/`, `references/`, …) and delete the original.
 - **Entire folder is gitignored.** Only `README.md` and the empty subfolder scaffolding (`.gitkeep` files) are tracked. Anything you drop in locally stays local and does not need to travel between computers.
-- **Exception — uploads on GitHub.** You may upload files to `_inbox/` on GitHub yourself, for example for Claude Code on the web. Those uploads are real commits: `.gitignore` doesn't apply, they stay in history, and they reach local clones on pull. Upload only non-sensitive material.
+- **Exception — uploads on GitHub.** The user may upload files to `_inbox/` on GitHub themselves, for example for Claude Code on the web. Those uploads are real commits: `.gitignore` doesn't apply, they stay in history, and they reach local clones on pull. Upload only non-sensitive material.
 - **Default subfolders:** `private/` (sensitive material), `images/` (screenshots, diagrams), `files/` (PDFs, exports, misc). Use them or drop directly into `_inbox/` — both work.
 - **Date-prefix filenames** when the source time matters: `2026-04-06-stakeholder-notes.md`.
 
