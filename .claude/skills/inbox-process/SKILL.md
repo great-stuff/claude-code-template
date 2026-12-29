@@ -8,7 +8,7 @@ description: Walk _inbox/, classify each item, and propose a destination in the 
 
 ## Steps
 
-1. **List the inbox.** `ls _inbox/` and ignore `README.md` (it's the inbox's own doc, not content).
+1. **List the inbox.** List `_inbox/` and all its subfolders. Ignore `README.md` and the `.gitkeep` files (the inbox's own scaffolding, not content).
 
 2. **For each item, classify it.** Read enough of the file to decide which bucket it belongs in. Use the project's knowledge layout from `CLAUDE.md`:
 
@@ -27,18 +27,20 @@ description: Walk _inbox/, classify each item, and propose a destination in the 
    | An image or diagram | `assets/screenshots/` (or commit via Git LFS if large) |
    | Raw notes the user clearly wants kept verbatim | `docs/analysis/notes-<topic>.md` |
 
-3. **Present a plan.** Before moving anything, show the user a numbered table: item → proposed destination → one-line reason. Group items, don't dump 30 separate questions.
+3. **Check for sensitive information.** Look for names, hostnames, accounts and tokens in every item headed for a tracked location. For each hit, propose a way to handle it: anonymize or generalize it, or keep it in a gitignored private location. The user decides. If you cannot check an item (for example a binary file), say so in the plan.
 
-4. **Get approval, then act.** For each approved item:
+4. **Present a plan.** Before moving anything, show the user a numbered table: item → proposed destination → one-line reason → sensitivity finding. Describe a finding by type and location; never print a token or password. Group items, don't dump 30 separate questions.
+
+5. **Get approval, then act.** Do not file an item with an unresolved sensitivity finding. For each approved item:
    - If it's a *file move*: copy to destination, then delete from `_inbox/` (delete is destructive — confirm if not already covered by the plan approval).
    - If it's a *transformation* (e.g., zip → installed skill, link → entry in `references/sources.md`): perform the transform, then delete the original.
    - If it's *ambiguous* or the user said "leave it": skip. Do not silently move things.
 
-5. **Report.** List what was filed where, and what (if anything) is left in `_inbox/` and why.
+6. **Report.** List what was filed where, and what (if anything) is left in `_inbox/` and why.
 
 ## Notes
 
 - Never delete items the user hasn't approved.
 - Never chain destructive ops with safe ops in a single bash command (the harness blocks the whole chain on a denial).
-- If an item is a zip or archive, extract to a temp folder under `_inbox/` first, classify the contents, then clean up both the temp folder and the original archive together at the end.
+- If an item is a zip or archive, extract it to a new, empty temp folder outside the repo (the session's scratch folder if there is one), never into `_inbox/`, which is input only. Classify and check the contents there, then clean up both the temp folder and the original archive at the end, once the user has approved.
 - If you encounter something you cannot classify, ask the user — do not guess.
