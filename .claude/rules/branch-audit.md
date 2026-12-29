@@ -25,7 +25,7 @@ For every branch in a deletion candidate list, perform both checks before presen
    - Recent conversation context where the user has named the branch as ongoing work
    - The branch name itself encoding a persistent initiative (vs. a transient chore)
 
-A branch can have **zero unique commits and still be intentional**. The actual work-in-progress often lives in gitignored locations (`_inbox/`, `_outbox/`) and never appears in git history. "Strict ancestor of main" or "no unique commits" is necessary but not sufficient grounds for deletion.
+A branch can have **zero unique commits and still be intentional**. The material behind it often sits in gitignored locations (source input in `_inbox/`, private content in `_outbox/private/`) and never appears in git history. "Strict ancestor of main" or "no unique commits" is necessary but not sufficient grounds for deletion.
 
 ## Presenting the recommendation
 

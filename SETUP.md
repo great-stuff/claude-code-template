@@ -402,6 +402,7 @@ your-project-name/
 │   ├── deliverables/              # Finished artifacts for external audiences
 │   │   └── presentations/         #   Slide decks and talking points
 │   ├── future-state/              # Target design
+│   ├── handoffs/                  # Prompts for carrying template changes into other repositories
 │   ├── roadmap/                   # Sequencing, phases, milestones
 │   ├── runbooks/                  # Operational runbooks
 │   │   └── template-update.md     #   Bring template changes into a spin-off
@@ -422,6 +423,7 @@ your-project-name/
 ├── .gitattributes                 # Line ending rules and Git LFS routing
 ├── .gitignore                     # Files excluded from version control
 ├── .mcp.json                      # Project-scoped MCP servers — ships empty, add as needed (no secrets)
+├── AGENTS.md                      # ChatGPT Codex instructions (PR attribution)
 ├── CLAUDE.md                      # Claude Code instructions and project conventions
 ├── CONTRIBUTING.md                # How to contribute — shown by GitHub before new issues/PRs
 ├── LICENSE                        # License — replace placeholder with your chosen license

@@ -92,6 +92,7 @@ your-project-name/
 │   │   └── presentations/     #   Slide decks and talking points
 │   ├── design/                # Design documents — plans, architecture sketches, mechanism designs
 │   ├── future-state/          # Target design
+│   ├── handoffs/              # Prompts for carrying template changes into other repositories
 │   ├── roadmap/               # Sequencing, phases, milestones
 │   ├── runbooks/              # Operational runbooks
 │   │   └── template-update.md #   Bring template changes into a spin-off
@@ -105,6 +106,7 @@ your-project-name/
 ├── .gitattributes             # Line ending rules and Git LFS routing
 ├── .gitignore                 # Files excluded from version control
 ├── .mcp.json                  # Project-scoped MCP servers — ships empty, add as needed (no secrets)
+├── AGENTS.md                  # ChatGPT Codex instructions (PR attribution)
 ├── CLAUDE.md                  # AI assistant instructions and project conventions
 ├── CONTRIBUTING.md            # How to contribute
 ├── LICENSE                    # License — replace placeholder before publishing
