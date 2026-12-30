@@ -5,6 +5,7 @@ Drop zone for unfiled material: pasted notes, exported data, screenshots, meetin
 ## Conventions
 
 - **Input only.** The user drops material here for Claude to process. Claude does not write drafts or outputs here.
+- **Exception — notes from sibling repos.** A session in a sibling repo may leave a note for this repo in `process-from-repo-<sibling>/`. See `.claude/rules/sibling-repo.md`.
 - **Raw, not curated.** Don't tidy files here — process anything worth keeping into its permanent home in Git (`docs/`, `scripts/`, `references/`, …) and delete the original.
 - **Entire folder is gitignored.** Only `README.md` and the empty subfolder scaffolding (`.gitkeep` files) are tracked. Anything you drop in locally stays local and does not need to travel between computers.
 - **Exception — uploads on GitHub.** The user may upload files to `_inbox/` on GitHub themselves, for example for Claude Code on the web. Those uploads are real commits: `.gitignore` doesn't apply, they stay in history, and they reach local clones on pull. Upload only non-sensitive material.

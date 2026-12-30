@@ -362,14 +362,16 @@ your-project-name/
 │   │   ├── mental-models.md       # Calibration framework for collaboration
 │   │   ├── outbox-capture.md      # When to save snippets to _outbox/
 │   │   ├── session-start.md       # First-reply behavior (open tasks, branching prompt), "what's open" check
+│   │   ├── sibling-repo.md        # Working with sibling repos: ownership, one writer, notes
 │   │   ├── sources-and-accuracy.md # Authoritative sources, labelled deductions, no fabricated references
 │   │   ├── troubleshooting-verification.md # Verify entity identity before building analysis on it
 │   │   └── working-with-claude.md # Collaboration defaults: ask, name the output, pressure-test
+│   ├── sibling-repos              # Sibling repo paths, read by the session-start hook (ships without any)
 │   ├── template-baseline.md       # Fork-time snapshot and sync state — fork commit, last synced, inherited files
 │   ├── harvest-queue.md           # Transient harvest flag queue (gitignored)
 │   └── hooks/
 │       ├── pre-tool-use.sh        # Blocks secrets, external fetches, rm -r* (defense-in-depth)
-│       └── session-start.sh       # Prints git status, open tasks, and branch warnings
+│       └── session-start.sh       # Prints git status, open tasks, sibling repos, and branch warnings
 ├── .github/
 │   ├── workflows/
 │   │   ├── ci.yml                 # CI pipeline — runs on every push

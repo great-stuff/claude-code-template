@@ -130,6 +130,7 @@ cannot work out by listing the directory.
 | `.mcp.json` | Committed, so it must stay secrets-free. Ships as `{}` |
 | `.claude/README.md` | The index of every command, skill, rule, and hook. Update it in the same PR that adds or removes one |
 | `.claude/harvest-queue.md` | Transient and gitignored. Exists only between a harvest flag and the next `/harvest` run |
+| `.claude/sibling-repos` | Paths of repos that work together with this one. Ships without any; add a path to activate `.claude/rules/sibling-repo.md` and the hook's sibling block |
 | `.claude/docs-baseline.hash` | Set from the hash published by `claude-docs-watch` — never computed locally, since `curl` is denied |
 | `_inbox/` | Gitignored apart from the README and subfolder scaffolding |
 
@@ -139,7 +140,7 @@ Non-code knowledge lives in three places. Check them in this order when the user
 
 1. **`references/glossary.md`** — first stop for any unfamiliar term, acronym, or codename the user uses. Consult before asking for clarification.
 2. **`references/`** (other files) — external links (`sources.md`, `tools.md`, `research.md`), contacts (`people.md`), and small decisions (`decisions-log.md`). Prefer these over web search for authoritative docs.
-3. **`_inbox/`** — raw drops the user pasted but hasn't filed. Input only: do not write drafts or outputs there. Entirely gitignored except for the README and subfolder scaffolding; from the CLI, never commit or push its content (no `git add -f`). Check it **and all subfolders** (`private/`, `images/`, `files/`, plus any others) when the user mentions material you can't otherwise locate ("the notes I dropped in", "the screenshot"). Do not read every file automatically; only when relevant. Before filing an inbox item in its permanent home (`docs/`, `references/`, etc.), check it for sensitive information and raise any with the user before committing; afterwards, suggest deleting the original. Full policy: `_inbox/README.md`.
+3. **`_inbox/`** — raw drops the user pasted but hasn't filed. Input only: do not write drafts or outputs there (one exception: notes between sibling repos, see `.claude/rules/sibling-repo.md`). Entirely gitignored except for the README and subfolder scaffolding; from the CLI, never commit or push its content (no `git add -f`). Check it **and all subfolders** (`private/`, `images/`, `files/`, plus any others) when the user mentions material you can't otherwise locate ("the notes I dropped in", "the screenshot"). Do not read every file automatically; only when relevant. Before filing an inbox item in its permanent home (`docs/`, `references/`, etc.), check it for sensitive information and raise any with the user before committing; afterwards, suggest deleting the original. Full policy: `_inbox/README.md`.
 4. **`_outbox/`** — outbound twin of `_inbox/`. Reusable snippets captured during this project's work, staged for a future global library harvester. Unlike `_inbox/`, items here are kept, not deleted. See `.claude/rules/outbox-capture.md` for when and how to capture.
 
 When you learn a new project term, propose adding it to `references/glossary.md`. When you discover a useful external resource, propose adding it to the appropriate `references/*.md` file.

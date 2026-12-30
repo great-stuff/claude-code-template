@@ -25,6 +25,7 @@ description: Walk _inbox/, classify each item, and propose a destination in the 
    | A custom slash command | `.claude/commands/` |
    | A topic-specific rule for Claude | `.claude/rules/` |
    | An image or diagram | `assets/screenshots/` (or commit via Git LFS if large) |
+   | A note in `process-from-repo-<sibling>/` | Nothing to file: do or plan what it asks (a `TASKS.md` entry), then delete it (see `.claude/rules/sibling-repo.md`) |
    | Raw notes the user clearly wants kept verbatim | `docs/analysis/notes-<topic>.md` |
 
 3. **Check for sensitive information.** Look for names, hostnames, accounts and tokens in every item headed for a tracked location. For each hit, propose a way to handle it: anonymize or generalize it, or keep it in a gitignored private location. The user decides. If you cannot check an item (for example a binary file), say so in the plan.

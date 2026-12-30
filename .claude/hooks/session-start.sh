@@ -38,6 +38,39 @@ if [ -f "TASKS.md" ]; then
   fi
 fi
 
+# Sibling repos (.claude/rules/sibling-repo.md): branch, uncommitted changes, notes waiting here.
+# Prints nothing when .claude/sibling-repos is missing or holds only comments.
+SIBLINGS=$(grep -vE '^[[:space:]]*(#|$)' .claude/sibling-repos 2>/dev/null | tr -d '\r' || true)
+if [ -n "$SIBLINGS" ]; then
+  echo "--- Sibling repos ---"
+  while IFS= read -r rel; do
+    if ! git -C "$rel" rev-parse --git-dir >/dev/null 2>&1; then
+      echo "$rel: not found on this machine"
+      continue
+    fi
+    path=$(cd "$rel" && pwd)
+    name=$(basename "$path")
+    winpath=$(cygpath -w "$path" 2>/dev/null || echo "$path")
+    branch=$(git -C "$rel" branch --show-current)
+    dirty=$(git -C "$rel" status --porcelain 2>/dev/null | wc -l | tr -d ' ')
+    warning=""
+    if [ "$dirty" != "0" ]; then
+      warning=" (another session may be working there: do not write in it)"
+    fi
+    inbox="_inbox/process-from-repo-$(echo "$name" | tr '[:upper:]' '[:lower:]')"
+    notes=0
+    if [ -d "$inbox" ]; then
+      notes=$(find "$inbox" -maxdepth 1 -type f -name '*.md' | wc -l | tr -d ' ')
+    fi
+    echo "$name: branch ${branch:-(detached)}, $dirty uncommitted file(s)$warning"
+    echo "  read access: /add-dir $winpath"
+    echo "  notes from it waiting here: $notes ($inbox/)"
+  done <<< "$SIBLINGS"
+  echo ""
+  echo "Claude: in the first reply, give the /add-dir line and mention waiting notes. Write only in this repo; for a sibling, leave a note in its _inbox/process-from-repo-<this repo>/."
+  echo ""
+fi
+
 if [ "$CURRENT_BRANCH" = "main" ] || [ "$CURRENT_BRANCH" = "master" ]; then
   echo "--- Branch notice ---"
   echo "Current branch: $CURRENT_BRANCH"
