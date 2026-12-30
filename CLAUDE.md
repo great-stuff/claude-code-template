@@ -170,7 +170,7 @@ Two options are configured — choose based on context:
 git lfs install
 ```
 
-`.gitattributes` is already configured to route images, documents, videos, fonts, archives, and design files through LFS automatically once it is installed. See `.gitattributes` for the full list.
+`.gitattributes` is already configured to route images, documents, videos, fonts, archives, executables, and design files through LFS automatically once it is installed. See `.gitattributes` for the full list.
 
 **AI assistant guidance:** When a user asks to add an image or screenshot, suggest:
 - Direct commit if it is a single file or a small set of small images
