@@ -85,6 +85,8 @@ Format: `- **Term** — definition. *(expansion if acronym)*`
 
 ## W
 
+- **working-with-claude** — Standing rule (`.claude/rules/working-with-claude.md`) with collaboration defaults: ask instead of guessing on real forks, name the output, pressure-test high-stakes work, and keep the always-loaded layer lean.
+
 ## X
 
 ## Y

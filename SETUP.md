@@ -362,7 +362,8 @@ your-project-name/
 │   │   ├── mental-models.md       # Calibration framework for collaboration
 │   │   ├── outbox-capture.md      # When to save snippets to _outbox/
 │   │   ├── session-start.md       # First-reply behavior (open tasks, branching prompt), "what's open" check
-│   │   └── troubleshooting-verification.md # Verify entity identity before building analysis on it
+│   │   ├── troubleshooting-verification.md # Verify entity identity before building analysis on it
+│   │   └── working-with-claude.md # Collaboration defaults: ask, name the output, pressure-test
 │   ├── template-baseline.md       # Fork-time snapshot and sync state — fork commit, last synced, inherited files
 │   ├── harvest-queue.md           # Transient harvest flag queue (gitignored)
 │   └── hooks/
@@ -548,6 +549,7 @@ the project actually uses.
 | Video        | `.mp4` `.mov`                                   |
 | Fonts        | `.ttf` `.woff` `.woff2`                         |
 | Archives     | `.zip` `.tar` `.gz`                             |
+| Executables  | `.exe` `.msi`                                   |
 | Design files | `.psd` `.fig` `.ai` `.sketch`                   |
 
 **Storage limits (GitHub free):** 1 GB storage, 1 GB/month bandwidth.

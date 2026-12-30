@@ -61,13 +61,14 @@ Topic-specific instructions. Claude reads all rule files at session start.
 |---|---|
 | `branch-audit.md` | Mandatory git+intent cross-checks before recommending branch deletion |
 | `code-style.md` | Indentation, comments, abstractions, validation boundaries |
-| `documentation.md` | Audience levels, doc types, templates, style rules |
+| `documentation.md` | Audience levels, doc types, templates, published artifacts, style rules |
 | `goal-driven-execution.md` | Reframe imperative tasks as verifiable goals; plan with explicit verify steps |
 | `harvest-flag.md` | Conversational flagging — bookmarks items for next `/harvest` audit |
 | `mental-models.md` | Calibration framework — domain, context, intent, trust/handoff |
 | `outbox-capture.md` | When and how to save reusable snippets to `_outbox/` |
 | `session-start.md` | First-reply behavior — open tasks, branching prompt, "what's open" status check, template promotion |
 | `troubleshooting-verification.md` | Verify entity identity before building on it; state what can't be verified; re-verify each finding |
+| `working-with-claude.md` | Collaboration defaults — ask don't guess, name the output, pressure-test, lean always-loaded layer |
 
 ## Hooks (`.claude/hooks/`)
 

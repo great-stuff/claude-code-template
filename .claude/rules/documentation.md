@@ -93,6 +93,36 @@ Store API docs in `docs/api/`.
 Use Mermaid `sequenceDiagram` or `flowchart` blocks embedded directly in Markdown.
 Always include a plain-English paragraph before the diagram explaining what it shows.
 
+## Published artifacts
+
+An artifact published to claude.ai is a durable, shareable URL. The session that created it is not
+durable, and neither is its scratchpad.
+
+**When the artifact is a deliverable — it has an audience, or it will be updated or shared — write
+its source into `docs/deliverables/` and publish from that path.** Name it to the folder's
+convention, `YYYY-MM-DD-<short-name>.html`. One-off artifacts that answer a question inside a
+conversation and will never be revisited can stay in the scratchpad; the test is whether anyone
+would need to change it later.
+
+Publishing a deliverable from a scratchpad leaves its only source in a temporary folder scoped to
+one session. A different session asked to update that artifact has nothing to work from and writes
+a second copy in its own scratchpad — one URL, two divergent sources, neither in version control.
+
+### Editing an artifact published earlier
+
+1. If the repo holds the source, edit that file and republish the **same path** — the URL is kept.
+2. If it does not, read the live artifact first, land the recovered content in `docs/deliverables/`,
+   and edit from there.
+3. Never republish from a local copy you have not checked against the live page. Someone may have
+   updated it since, and publishing over them discards their work.
+
+### Artifacts may duplicate, and should say so
+
+`docs/deliverables/README.md` says to link to supporting material rather than duplicate it. A
+self-contained artifact cannot: the reader has no access to the repo, and external references are
+blocked at publish time. Artifacts therefore restate what they need and name the fuller source in
+prose, so a reader inside the team can still find it.
+
 ## Style Rules
 
 - Headings: sentence case (`## Common failure modes`, not `## Common Failure Modes`)
