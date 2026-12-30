@@ -53,7 +53,8 @@ your-project-name/
 │   ├── docs-baseline.hash     # SHA-256 of last-reviewed Claude Code changelog
 │   ├── commands/              # Slash commands: /review-code, /commit-message, /pr, /test, /explain, /debug, /security-audit, /write-docs, /task-add, /task-done, /task-list
 │   ├── skills/                # Skills: /adr-new, /avoid-ai-writing, /brainstorm, /changelog, /consistency-check-docs, /diagram, /export-prompt, /harvest, /inbox-process, /release-notes, /sync-template, /template-update, /troubleshooting
-│   ├── rules/                 # Standing instructions: branch-audit, code-style, documentation, goal-driven-execution, harvest-flag, mental-models, outbox-capture, session-start, troubleshooting-verification, working-with-claude
+│   ├── rules/                 # Standing instructions: branch-audit, code-style, documentation, goal-driven-execution, harvest-flag, mental-models, outbox-capture, session-start, sibling-repo, sources-and-accuracy, troubleshooting-verification, working-with-claude
+│   ├── sibling-repos          # Sibling repo paths, read by the session-start hook (ships without any)
 │   ├── template-baseline.md   # Fork-time snapshot and sync state — fork commit, last synced, inherited files
 │   ├── harvest-queue.md       # Transient harvest flag queue (gitignored)
 │   ├── README.md              # Index of commands and skills (keep in sync when adding/removing)
@@ -84,6 +85,7 @@ your-project-name/
 ├── assets/
 │   └── screenshots/           # Images and binary files (via Git LFS)
 ├── docs/
+│   ├── README.md              # Where documents go: placement map, sensitivity tiers
 │   ├── adr/                   # Architecture Decision Records
 │   ├── analysis/              # Investigations, trade-off studies, findings
 │   ├── api/                   # API reference documentation
@@ -93,6 +95,7 @@ your-project-name/
 │   ├── design/                # Design documents — plans, architecture sketches, mechanism designs
 │   ├── future-state/          # Target design
 │   ├── handoffs/              # Prompts for carrying template changes into other repositories
+│   ├── private/               # Sensitive documents kept local (gitignored except .gitkeep)
 │   ├── roadmap/               # Sequencing, phases, milestones
 │   ├── runbooks/              # Operational runbooks
 │   │   └── template-update.md #   Bring template changes into a spin-off

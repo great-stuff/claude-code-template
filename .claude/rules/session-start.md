@@ -7,6 +7,10 @@
 - On a feature branch: `Branch: \`feature/some-task\`` (informational, no action needed)
 - On main: show the branch and retain the branch rule for any later change request.
 
+## Sibling repos
+
+When the SessionStart hook prints a "Sibling repos" block, give its `/add-dir` line in the first reply and mention any waiting notes. A sibling with uncommitted changes may have a session working in it: read it, never write in it. Full rule: `.claude/rules/sibling-repo.md`. If there is no such block, skip this step silently.
+
 ## Before changing files on main
 
 When the user asks to edit files, commit, push, open a pull request, or otherwise change project state while on `main`, add a branching choice before taking action:

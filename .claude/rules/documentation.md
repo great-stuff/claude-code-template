@@ -93,10 +93,42 @@ Store API docs in `docs/api/`.
 Use Mermaid `sequenceDiagram` or `flowchart` blocks embedded directly in Markdown.
 Always include a plain-English paragraph before the diagram explaining what it shows.
 
+## Where documents go
+
+`docs/README.md` maps each kind of document to its folder. Before writing a document or its output:
+
+- **Pick the folder from the map**, not from where the source happens to sit. `_inbox/` holds raw
+  material to process and never receives output.
+- **Two audiences, one source.** The source stays in its logical folder and is the authority; the page for
+  outside readers goes in `docs/deliverables/` and names its source.
+- **Sensitivity, three tiers.** Secrets never reach git. Personal data and raw exports go to a gitignored
+  `private/` folder, and only a de-personalised extract is tracked. Internal identifiers (hostnames, server
+  names, counts, subscriptions) are generalized by default; track them only in a private repo, after the
+  user decides so.
+- **A folder that ships as a whole holds nothing else.** Reports, evidence and private masters about a
+  package go to `docs/`, never inside the package folder, where they would be shipped with it.
+
+### Investigation masters
+
+During an investigation the working copy keeps the real names, so the evidence stays traceable:
+
+1. Start the report in a `private/` subfolder of the docs folder where it would normally go, for example
+   `docs/analysis/private/`, under its normal file name. `.gitignore` covers every `private/` folder under
+   `docs/`, and only there.
+2. Next to it, keep `<name>.placeholders.md` with the map from each real value to its placeholder.
+3. Edit only the master.
+4. When the investigation is complete, create the tracked copy one folder up: replace every mapped value,
+   then search the copy for each real value and for identifier patterns. The search must return nothing.
+   The tracked copy is output only.
+
+The master exists on one machine only. Tell the user so when it matters, for example before they switch computers.
+
 ## Published artifacts
 
-An artifact published to claude.ai is a durable, shareable URL. The session that created it is not
-durable, and neither is its scratchpad.
+An artifact published to claude.ai is a durable, shareable URL. It carries no hostnames, server names,
+device or user counts, subscription names or personal data, even when the source in the repo does: a link
+can be forwarded beyond the audience it was made for. The session that created it is not durable, and
+neither is its scratchpad.
 
 **When the artifact is a deliverable — it has an audience, or it will be updated or shared — write
 its source into `docs/deliverables/` and publish from that path.** Name it to the folder's

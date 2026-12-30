@@ -53,7 +53,7 @@ Everything else (pull, staging, merge conflicts, remotes, `.gitignore`, rebase, 
 
 - Follow [`.claude/rules/documentation.md`](.claude/rules/documentation.md).
 - Store ADRs in `docs/adr/`, runbooks in `docs/runbooks/`, API docs in `docs/api/`.
-- Store design documents in `docs/design/`.
+- Store design documents in `docs/design/`. For every other kind of document, see the map in `docs/README.md`.
 
 ## Reporting security issues
 

@@ -36,6 +36,7 @@ Format: `- **Term** — definition. *(expansion if acronym)*`
 
 ## I
 
+- **investigation master** — The working copy of a report that keeps real names, stored in a gitignored `private/` folder under `docs/`. The tracked copy is made from it with placeholders. See `.claude/rules/documentation.md`.
 - **_inbox** — Drop zone (`_inbox/`) for unfiled material — pasted notes, screenshots, exports. Entirely gitignored except scaffolding READMEs. Items are processed and removed by `/inbox-process`. See also: *_outbox*.
 
 ## J
@@ -69,6 +70,8 @@ Format: `- **Term** — definition. *(expansion if acronym)*`
 ## S
 
 - **session-start** — Two coupled artifacts: a Claude Code hook (`.claude/hooks/session-start.sh`) that prints git status and surfaces `TASKS.md` / branching warnings on every session start, and a standing rule (`.claude/rules/session-start.md`) describing the first-reply behavior — branching prompt, open tasks, "what's open" status check, template promotion.
+- **sibling repo** — A repo that works together with this one, listed in `.claude/sibling-repos`. Rules for ownership, writing and notes are in `.claude/rules/sibling-repo.md`.
+- **sources-and-accuracy** — Standing rule (`.claude/rules/sources-and-accuracy.md`): ground facts in authoritative sources, label deductions and proposals where they appear, never fabricate references.
 - **sync-template** — The `/sync-template` skill. Reviews Claude Code release notes and updates this template for new features, deprecations, or changed best practices. The inbound half of the template feedback loop.
 
 ## T

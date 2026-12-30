@@ -61,12 +61,14 @@ Topic-specific instructions. Claude reads all rule files at session start.
 |---|---|
 | `branch-audit.md` | Mandatory git+intent cross-checks before recommending branch deletion |
 | `code-style.md` | Indentation, comments, abstractions, validation boundaries |
-| `documentation.md` | Audience levels, doc types, templates, published artifacts, style rules |
+| `documentation.md` | Audience levels, doc types, templates, document placement, investigation masters, published artifacts, style rules |
 | `goal-driven-execution.md` | Reframe imperative tasks as verifiable goals; plan with explicit verify steps |
 | `harvest-flag.md` | Conversational flagging — bookmarks items for next `/harvest` audit |
 | `mental-models.md` | Calibration framework — domain, context, intent, trust/handoff |
 | `outbox-capture.md` | When and how to save reusable snippets to `_outbox/` |
-| `session-start.md` | First-reply behavior — open tasks, branching prompt, "what's open" status check, template promotion |
+| `session-start.md` | First-reply behavior — sibling repos, open tasks, branching prompt, "what's open" status check, template promotion |
+| `sibling-repo.md` | Working with sibling repos: one owner per fact, one writer per repo, notes through `_inbox/` |
+| `sources-and-accuracy.md` | Authoritative sources first, label deductions inline, never fabricate references |
 | `troubleshooting-verification.md` | Verify entity identity before building on it; state what can't be verified; re-verify each finding |
 | `working-with-claude.md` | Collaboration defaults — ask don't guess, name the output, pressure-test, lean always-loaded layer |
 
@@ -76,7 +78,7 @@ Shell scripts the Claude Code harness invokes around tool calls and session even
 
 | File | Trigger | Purpose |
 |---|---|---|
-| `session-start.sh` | `SessionStart` | Prints git status, open tasks (`TASKS.md`), and warns when on `main` |
+| `session-start.sh` | `SessionStart` | Prints git status, open tasks (`TASKS.md`), sibling repos if any are listed, and warns when on `main` |
 | `pre-tool-use.sh` | `PreToolUse` | Defense-in-depth: blocks secret reads, external fetches, and `rm -r*` |
 
 > **Defense-in-depth note.** The deny rules in `settings.json` (curl, secret reads, `rm -rf`) are intentionally **mirrored** in `pre-tool-use.sh`. The `deny` list uses prefix-glob matching and misses edge cases like `rm -rfv`, `&&`-chained commands, and quoted variants — the hook catches those with regex. **If you remove a rule from one layer, remove it from the other.** JSON has no comment syntax, so this contract lives here rather than inline.
@@ -90,5 +92,6 @@ Shell scripts the Claude Code harness invokes around tool calls and session even
 | `settings.local.json.example` | Yes | Format reference for `settings.local.json` |
 | `.gitignore` | Yes | Ignores local-only files inside `.claude/` (`settings.local.json`, `harvest-queue.md`, `.DS_Store`) |
 | `docs-baseline.hash` | Yes | SHA-256 of the last-reviewed Claude Code changelog — set from the hash published by `claude-docs-watch` |
+| `sibling-repos` | Yes | Sibling repo paths, one per line; ships without any. Read by `session-start.sh` and the `sibling-repo` rule |
 | `template-baseline.md` | Yes | Fork-time snapshot and sync state: fork commit, last synced commit, deferred and declined items, inherited files. Sync state is maintained by `/template-update` |
 | `harvest-queue.md` | No (gitignored) | Transient queue populated by the harvest-flag rule — present only between flag and `/harvest` run |

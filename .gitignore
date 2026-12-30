@@ -10,6 +10,10 @@
 *.pfx
 secrets/
 credentials/
+# private/ folders under docs/ hold sensitive documents and investigation masters that stay local
+# (see docs/README.md). Limited to docs/: a bare **/private/* also hides source folders named Private/.
+docs/**/private/*
+!docs/**/private/.gitkeep
 # _inbox: ship folder structure, ignore all dropped content
 _inbox/*
 !_inbox/README.md
