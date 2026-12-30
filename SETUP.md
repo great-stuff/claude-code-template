@@ -362,6 +362,7 @@ your-project-name/
 │   │   ├── mental-models.md       # Calibration framework for collaboration
 │   │   ├── outbox-capture.md      # When to save snippets to _outbox/
 │   │   ├── session-start.md       # First-reply behavior (open tasks, branching prompt), "what's open" check
+│   │   ├── sources-and-accuracy.md # Authoritative sources, labelled deductions, no fabricated references
 │   │   ├── troubleshooting-verification.md # Verify entity identity before building analysis on it
 │   │   └── working-with-claude.md # Collaboration defaults: ask, name the output, pressure-test
 │   ├── template-baseline.md       # Fork-time snapshot and sync state — fork commit, last synced, inherited files

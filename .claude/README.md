@@ -67,6 +67,7 @@ Topic-specific instructions. Claude reads all rule files at session start.
 | `mental-models.md` | Calibration framework — domain, context, intent, trust/handoff |
 | `outbox-capture.md` | When and how to save reusable snippets to `_outbox/` |
 | `session-start.md` | First-reply behavior — open tasks, branching prompt, "what's open" status check, template promotion |
+| `sources-and-accuracy.md` | Authoritative sources first, label deductions inline, never fabricate references |
 | `troubleshooting-verification.md` | Verify entity identity before building on it; state what can't be verified; re-verify each finding |
 | `working-with-claude.md` | Collaboration defaults — ask don't guess, name the output, pressure-test, lean always-loaded layer |
 
