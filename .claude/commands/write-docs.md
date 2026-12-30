@@ -32,7 +32,7 @@ If you run `/write-docs` without arguments, ask the user:
    - ADRs → `docs/adr/ADR-<number>-<slug>.md`
    - Runbooks → `docs/runbooks/<slug>.md`
    - API docs → `docs/api/<slug>.md`
-   - Guides and other → `docs/<slug>.md`
+   - Anything else → the folder `docs/README.md` maps it to; guides that fit none → `docs/<slug>.md`
    Create the target directory if it does not exist.
 
 6. **Do not commit automatically** — leave committing to the user or `/commit-message`.

@@ -84,6 +84,7 @@ your-project-name/
 ├── assets/
 │   └── screenshots/           # Images and binary files (via Git LFS)
 ├── docs/
+│   ├── README.md              # Where documents go: placement map, sensitivity tiers
 │   ├── adr/                   # Architecture Decision Records
 │   ├── analysis/              # Investigations, trade-off studies, findings
 │   ├── api/                   # API reference documentation
@@ -93,6 +94,7 @@ your-project-name/
 │   ├── design/                # Design documents — plans, architecture sketches, mechanism designs
 │   ├── future-state/          # Target design
 │   ├── handoffs/              # Prompts for carrying template changes into other repositories
+│   ├── private/               # Sensitive documents kept local (gitignored except .gitkeep)
 │   ├── roadmap/               # Sequencing, phases, milestones
 │   ├── runbooks/              # Operational runbooks
 │   │   └── template-update.md #   Bring template changes into a spin-off

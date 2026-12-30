@@ -36,6 +36,7 @@ Format: `- **Term** — definition. *(expansion if acronym)*`
 
 ## I
 
+- **investigation master** — The working copy of a report that keeps real names, stored in a gitignored `private/` folder under `docs/`. The tracked copy is made from it with placeholders. See `.claude/rules/documentation.md`.
 - **_inbox** — Drop zone (`_inbox/`) for unfiled material — pasted notes, screenshots, exports. Entirely gitignored except scaffolding READMEs. Items are processed and removed by `/inbox-process`. See also: *_outbox*.
 
 ## J
